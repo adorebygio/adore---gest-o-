@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADORE — Sistema + Etiquetas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap');
+  :root{--vinho:#351018;--vinho2:#4A1822;--creme:#E8D5C0;--creme2:#F5EDE3;--bg:#F9F3EC;--bg2:#fff;--bg3:#F2E9DF;--linha:#DDD0C0;--txt:#1E0A0F;--txt2:#5C3A42;--txt3:#9A7A84;--ok:#2E6844;--warn:#8B6914;--bad:#8B2A2A;}
+  *{box-sizing:border-box;margin:0;padding:0} body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);font-size:13px}
+  header{background:var(--vinho);color:var(--creme2);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(53,16,24,.18)}
+  .logo{font-family:'Playfair Display',serif;font-size:26px;letter-spacing:.18em;text-transform:uppercase}.logo span{font-size:13px;font-style:italic;color:var(--creme);margin-left:8px;letter-spacing:.2em}
+  .badge{background:rgba(255,255,255,.1);border:1px solid rgba(232,213,192,.25);padding:6px 12px;border-radius:6px;font-size:11px}
+  nav{background:var(--bg2);border-bottom:1px solid var(--linha);display:flex;gap:0;padding:0 18px;overflow:auto;box-shadow:0 1px 4px rgba(53,16,24,.06)} nav button{background:none;border:none;border-bottom:2px solid transparent;padding:14px 18px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);cursor:pointer;white-space:nowrap} nav button.ativa{color:var(--vinho);border-bottom-color:var(--vinho)}
+  main{max-width:1400px;margin:0 auto;padding:24px}.aba{display:none}.aba.ativa{display:block}
+  .titulo{font-family:'Playfair Display',serif;font-size:26px;color:var(--vinho);margin-bottom:4px}.sub{color:var(--txt3);margin-bottom:22px;font-size:12px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}.card{background:var(--bg2);border:1px solid var(--linha);border-radius:12px;padding:18px;box-shadow:0 1px 5px rgba(53,16,24,.06)}.label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);font-weight:700}.valor{font-family:'Playfair Display',serif;font-size:28px;color:var(--vinho);margin-top:8px}
+  .barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.barra input,.barra select,.form input,.form select{background:var(--bg2);border:1px solid var(--linha);border-radius:8px;padding:10px 12px;font:inherit;outline:none}.barra input{min-width:220px;flex:1}
+  .wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:12px;background:var(--bg2);box-shadow:0 2px 10px rgba(53,16,24,.07)} table{width:100%;border-collapse:collapse;font-size:12px} thead{background:var(--vinho)} th,td{padding:12px 14px;text-align:left;white-space:nowrap;border-bottom:1px solid rgba(221,208,192,.65)} th{color:var(--creme2);font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer} td{color:var(--txt2)} .btn{background:none;border:1px solid var(--linha);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12px;font-weight:600;color:var(--txt2)} .btn:hover{border-color:var(--vinho);color:var(--vinho)} .btnp{background:var(--vinho);border:none;color:var(--creme2);padding:12px 22px;border-radius:8px;cursor:pointer;font-weight:700;box-shadow:0 2px 8px rgba(53,16,24,.16)}
+  .form{background:var(--bg2);border:1px solid var(--linha);border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(53,16,24,.08);max-width:920px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.grp{display:flex;flex-direction:column;gap:6px}.grp label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);font-weight:700}.prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--linha);border-radius:10px;overflow:hidden;margin-top:14px}.pv{background:var(--bg2);padding:15px}.pv .l{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);font-weight:700}.pv .v{font-family:'Playfair Display',serif;font-size:20px;color:var(--txt2);margin-top:6px}.pv.d .v{color:var(--vinho)}.pv.g .v{color:var(--ok)}
+  .relgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.rel{background:var(--bg2);border:1px solid var(--linha);border-radius:14px;padding:22px;box-shadow:0 1px 6px rgba(53,16,24,.06)}.rel h3{font-family:'Playfair Display',serif;color:var(--vinho);font-size:18px;font-weight:400;margin-bottom:14px}.rl{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(221,208,192,.7);font-size:12px}.rl:last-child{border-bottom:none}.rl .k{color:var(--txt2)}.rl .v{font-weight:700;color:var(--txt)}
+  .sheet{display:grid;grid-template-columns:repeat(2,1fr);gap:2mm 4mm;margin-top:8mm;align-items:start}.tag{width:62mm;height:25mm;box-sizing:border-box;border:.2mm solid #351018;border-radius:2mm;padding:1.4mm 1.8mm;display:flex;flex-direction:column;justify-content:space-between;background:#fff;color:#1E0A0F;overflow:hidden;break-inside:avoid}.brand{font-family:'Times New Roman',serif;font-size:7pt;letter-spacing:.18em;color:#351018;text-align:center;line-height:1}.name{font-size:6.1pt;line-height:1.05;color:#5C3A42;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row{display:flex;justify-content:space-between;align-items:end;gap:2mm}.price{font-family:'Times New Roman',serif;font-size:10.2pt;font-weight:700;color:#351018;white-space:nowrap}.code{font-size:8.4pt;font-weight:700;letter-spacing:.08em;color:#1E0A0F;text-align:right;white-space:nowrap}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.top{padding:12px;border-bottom:1px solid #eee}.hint{margin-top:8px;font-size:11px;color:#555}
+  @page { size: A4; margin: 8mm; }
+  @media print {.top{display:none}body{margin:0}.sheet{margin-top:0;gap:2mm 4mm}.tag{border:.2mm solid #351018}}
+</style>
+</head>
+<body>
+<header><div class="logo">ADORE<span>joias</span></div><div class="badge">Sistema + Etiquetas</div></header>
+<nav>
+  <button class="ativa" onclick="irPara('dashboard')">Dashboard</button>
+  <button onclick="irPara('estoque')">Estoque</button>
+  <button onclick="irPara('cadastro')">+ Nova Peça</button>
+  <button onclick="irPara('etiquetas')">Etiquetas</button>
+  <button onclick="irPara('relatorio')">Relatório</button>
+  <button onclick="irPara('configuracoes')">Configurações</button>
+</nav>
+<main>
+<div id="aba-dashboard" class="aba ativa"><div class="titulo">Visão Geral</div><div class="sub">Sistema da ADORE com estoque, preço e etiquetas.</div><div class="cards"><div class="card"><div class="label">Peças</div><div class="valor" id="dash-total">0</div></div><div class="card"><div class="label">Preço médio</div><div class="valor" id="dash-media">R$ 0</div></div><div class="card"><div class="label">Lucro potencial</div><div class="valor" id="dash-lucro">R$ 0</div></div></div></div>
+<div id="aba-estoque" class="aba"><div class="titulo">Estoque</div><div class="sub">Puxe as peças e nomes personalizados</div><div class="barra"><input id="busca" placeholder="Buscar peça..." oninput="renderTabela()"><button class="btn" onclick="exportarCSV()">Exportar CSV</button></div><div class="wrap"><table><thead><tr><th>Código</th><th>Nome</th><th>Preço</th><th>Etiqueta</th></tr></thead><tbody id="tabela-body"></tbody></table></div></div>
+<div id="aba-cadastro" class="aba"><div class="titulo">Cadastro</div><div class="sub">Use nome personalizado para cada peça</div><div class="form"><div class="grid"><div class="grp"><label>Código</label><input id="f-codigo"></div><div class="grp"><label>Nome personalizado</label><input id="f-nome"></div><div class="grp"><label>Preço</label><input id="f-preco"></div><div class="grp"><label>Categoria</label><select id="f-cat"><option>Brinco</option><option>Colar</option><option>Choker</option><option>Argola</option><option>Pulseira</option><option>Ear Cuff</option></select></div></div><button class="btnp" onclick="salvarPeca()" style="margin-top:14px">Salvar</button></div></div>
+<div id="aba-etiquetas" class="aba"><div class="titulo">Etiquetas</div><div class="sub">Layout vertical de impressão</div><div class="top"><div class="controls"><button class="btn" onclick="carregarDoSistema()">Puxar do sistema</button><button class="btn" onclick="adicionarExemplo()">Adicionar exemplo</button><button class="btn" onclick="window.print()">Imprimir</button><button class="btn" onclick="limparEtiquetas()">Limpar</button></div><div class="hint">Tamanho estimado por etiqueta: 62mm x 25mm. A impressão sai uma embaixo da outra.</div></div><div class="sheet" id="sheet"></div></div>
+<div id="aba-relatorio" class="aba"><div class="titulo">Relatório</div><div class="sub">Resumo rápido</div><div class="relgrid"><div class="rel"><h3>Resumo</h3><div class="rl"><span class="k">Total peças</span><span class="v" id="rel-total">0</span></div><div class="rl"><span class="k">Preço médio</span><span class="v" id="rel-media">R$ 0</span></div></div></div></div>
+<div id="aba-configuracoes" class="aba"><div class="titulo">Configurações</div><div class="sub">Nome e preços</div><div class="form"><div class="grid"><div class="grp"><label>Nome da loja</label><input id="cfg-loja" value="ADORE"></div></div><button class="btnp" onclick="salvarConfig()" style="margin-top:14px">Salvar</button></div></div>
+</main>
+<script>
+let pecas = JSON.parse(localStorage.getItem('sj_pecas')||'[]');
+let etiquetas = [];
+function salvarStorage(){localStorage.setItem('sj_pecas',JSON.stringify(pecas));}
+function irPara(a){document.querySelectorAll('.aba').forEach(x=>x.classList.remove('ativa'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('ativa'));document.getElementById('aba-'+a).classList.add('ativa');const idx=['dashboard','estoque','cadastro','etiquetas','relatorio','configuracoes'].indexOf(a);if(document.querySelectorAll('nav button')[idx])document.querySelectorAll('nav button')[idx].classList.add('ativa');if(a==='dashboard')renderDashboard();if(a==='estoque')renderTabela();if(a==='relatorio')renderRelatorio();}
+function precoFmt(v){return 'R$ '+Number(v||0).toFixed(2).replace('.',',');}
+function nomePersonalizado(p){return p.nome_personalizado || p.nome || p.descricao || 'Peça ADORE';}
+function salvarPeca(){const codigo=document.getElementById('f-codigo').value.trim();const nome=document.getElementById('f-nome').value.trim();const preco=document.getElementById('f-preco').value.trim();const cat=document.getElementById('f-cat').value;if(!codigo||!nome||!preco)return alert('Preencha código, nome e preço.');pecas.push({cod_loja:codigo,nome_personalizado:nome,descricao:nome,preco_final:parseFloat(preco.replace(',','.'))||0,categoria:cat});salvarStorage();renderDashboard();renderTabela();alert('Peça salva!');}
+function renderDashboard(){document.getElementById('dash-total').textContent=pecas.length;const media=pecas.length?pecas.reduce((a,p)=>a+(p.preco_final||0),0)/pecas.length:0;document.getElementById('dash-media').textContent=precoFmt(media);document.getElementById('dash-lucro').textContent=precoFmt(pecas.reduce((a,p)=>a+(p.preco_final||0),0)*0.35);document.getElementById('rel-total').textContent=pecas.length;document.getElementById('rel-media').textContent=precoFmt(media);}
+function renderTabela(){const q=(document.getElementById('busca').value||'').toLowerCase();const body=document.getElementById('tabela-body');const list=pecas.filter(p=>!q||[p.cod_loja,p.descricao,p.nome_personalizado].join(' ').toLowerCase().includes(q));body.innerHTML=list.map(p=>`<tr><td>${p.cod_loja}</td><td>${nomePersonalizado(p)}</td><td>${precoFmt(p.preco_final)}</td><td><button class="btn" onclick="addEtiqueta('${p.cod_loja}')">Etiqueta</button></td></tr>`).join('')||'<tr><td colspan="4">Sem peças cadastradas.</td></tr>';}
+function etiquetaHtml(nome,codigo,preco){return `<div class="tag"><div class="brand">ADORE</div><div class="name">${nome}</div><div class="row"><div class="price">${preco}</div><div class="code">${codigo}</div></div></div>`;}
+function addEtiqueta(codigo){const p=pecas.find(x=>x.cod_loja===codigo);if(!p)return;document.getElementById('sheet').insertAdjacentHTML('beforeend', etiquetaHtml(nomePersonalizado(p), p.cod_loja, precoFmt(p.preco_final)));}
+function carregarDoSistema(){document.getElementById('sheet').innerHTML='';pecas.forEach(p=>addEtiqueta(p.cod_loja));}
+function adicionarExemplo(){document.getElementById('sheet').insertAdjacentHTML('beforeend', etiquetaHtml('Brinco Joaninha Zirc','BC002731','R$ 49,90'));}
+function limparEtiquetas(){document.getElementById('sheet').innerHTML='';}
+function salvarConfig(){localStorage.setItem('sj_cfg_loja',document.getElementById('cfg-loja').value.trim());alert('Configuração salva!');}
+function exportarCSV(){const csv=['codigo,nome,preco',...pecas.map(p=>`"${p.cod_loja}","${nomePersonalizado(p)}",${(p.preco_final||0).toFixed(2)}`)].join('
+');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='adore_pecas.csv';a.click();}
+function carregar(){document.getElementById('cfg-loja').value=localStorage.getItem('sj_cfg_loja')||'ADORE';renderDashboard();renderTabela();}
+carregar();
+</script>
+</body>
+</html>
